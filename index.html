@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى نرجس الغالية</title>
+    <!-- استدعاء خطوط قوقل الفخمة وأيقونات FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- مكتبة الألعاب النارية للاحتفال -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #06070d;
+            --primary-glow: rgba(224, 64, 251, 0.6);
+            --secondary-glow: rgba(0, 229, 255, 0.4);
+            --text-color: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        /* جزيئات الخلفية المتحركة */
+        #canvas-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* هالة الإضاءة المتطورة خلف الكرت */
+        .glow-aura {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--primary-glow) 0%, rgba(0,0,0,0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            filter: blur(40px);
+            opacity: 0.5;
+            animation: pulseGlow 8s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.4; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.6; }
+        }
+
+        /* الحاوية الزجاجية الرئيسية */
+        .main-container {
+            position: relative;
+            z-index: 3;
+            width: 90%;
+            max-width: 550px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 
+                        inset 0 1px 0 var(--glass-border);
+            transform: style cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: all 0.8s ease;
+        }
+
+        /* شاشة البدء المشوقة */
+        .screen {
+            display: none;
+            animation: fadeIn 1s forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* المكونات البصرية الفخمة */
+        .icon-header {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #ff4081, #e040fb, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        h1, h2 {
+            font-family: 'Reem Kufi', sans-serif;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .title-premium {
+            background: linear-gradient(120deg, #ffffff 30%, #ffd700, #ff4081);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* تأثير الآلة الكاتبة والنصوص */
+        .story-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            min-height: 90px;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+            font-weight: 300;
+        }
+
+        /* الأزرار المتطورة */
+        .btn-cyber {
+            position: relative;
+            padding: 14px 35px;
+            border: none;
+            background: linear-gradient(45deg, #ff4081, #e040fb);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(224, 64, 251, 0.4);
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-cyber:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(224, 64, 251, 0.8);
+        }
+
+        /* أزرار الخيار النهائي */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+            position: relative;
+            height: 60px;
+        }
+
+        .btn-choice {
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        #btn-yes {
+            background: linear-gradient(45deg, #00e5ff, #2979ff);
+            color: black;
+            border: none;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+        }
+
+        #btn-no {
+            background: transparent;
+            color: #ff4081;
+            border: 2px solid #ff4081;
+            position: absolute;
+            left: 20%;
+        }
+
+        /* معرض الصور المصغر العائم داخل الكرت */
+        .image-frame {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 215, 0, 0.6);
+            padding: 5px;
+            background: rgba(0,0,0,0.2);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.2);
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* أسماء الثنائي الفخمة في النهاية */
+        .couple-names {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 2rem;
+            margin-top: 20px;
+            background: linear-gradient(45deg, #00e5ff, #ff4081);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulseText 2s infinite alternate;
+        }
+
+        @keyframes pulseText {
+            0% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(0,229,255,0.4)); }
+            100% { transform: scale(1.05); filter: drop-shadow(0 0 10px rgba(255,64,129,0.6)); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شبكة الجزيئات الفخمة المضيئة -->
+    <canvas id="canvas-particles"></canvas>
+    <div class="glow-aura"></div>
+
+    <div class="main-container" id="mainCard">
+        
+        <!-- الشاشة 1: شاشة الدخول الفخمة والغامضة -->
+        <div class="screen active" id="screen1">
+            <div class="icon-header">
+                <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <h1 class="title-premium">مرحباً بكِ يا نرجس</h1>
+            <p style="margin-bottom: 30px; color: #b0b3b8; font-weight: 300;">هناك رسالة مشفرة مخصصة لكِ تم بناؤها بعناية.. هل أنتِ مستعدة لفتحها؟</p>
+            <button class="btn-cyber" onclick="startExperience()">اضغطي لفك التشفير <i class="fa-solid fa-unlock-keyhole" style="margin-right: 8px;"></i></button>
+        </div>
+
+        <!-- الشاشة 2: تتابع الرسائل الرومانسية التلقائي -->
+        <div class="screen" id="screen2">
+            <div class="icon-header" id="screen2-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div class="story-text" id="typing-box"></div>
+            <button class="btn-cyber" id="btn-next-story" onclick="nextMessage()" style="display: none;">التالي <i class="fa-solid fa-chevron-left" style="margin-right: 5px;"></i></button>
+        </div>
+
+        <!-- الشاشة 3: السؤال التفاعلي والأزرار الذكية والهروب -->
+        <div class="screen" id="screen3">
+            <div class="icon-header">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h2 class="title-premium" style="font-size: 1.8rem;">سؤال نرجس المفصلي.. ✨</h2>
+            <p style="color: #e0e0e0; font-size: 1.1rem;">هل تقبلين أن تبقي نبضاً لقلب مرتضى، وسنداً لروحه طوال العمر؟</p>
+            
+            <div class="btn-group" id="interactive-area">
+                <button class="btn-choice" id="btn-yes" onclick="celebrateSuccess()">نعم، بكل تأكيد! 💍</button>
+                <button class="btn-choice" id="btn-no" onmouseover="escapeButton()" onclick="escapeButton()">لا</button>
+            </div>
+        </div>
+
+        <!-- الشاشة 4: شاشة النجاح والنهاية الكبرى -->
+        <div class="screen" id="screen4">
+            <!-- يمكنك استبدال رابط الصورة أدناه برابط صورتك الشخصية أو صورة رمزية فخمة -->
+            <div class="image-frame">
+                <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500" alt="Love">
+            </div>
+            <h2 class="title-premium" style="font-size: 2rem;">تم تأكيد الاختيار بنجاح! ❤️</h2>
+            <p style="color: #b0b3b8; line-height: 1.6; margin-top: 15px;">
+                قالت نرجس نعم، فنبض قلب مرتضى فرحاً. <br>
+                صُنعت هذه الصفحة البرمجية بكل حب لتخليد هذه اللحظة العظيمة بيننا.
+            </p>
+            <div class="couple-names">✨ مرتضى & نرجس ✨</div>
+        </div>
+
+    </div>
+
+    <!-- موسيقى خلفية هادئة (رابط خارجي لملف موسيقى رومانسي خفيف هادئ جداً) -->
+    <audio id="bg-music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+    <script>
+        // مصفوفة الرسائل العربية الرومانسية المتتابعة
+        const messages = [
+            "أهلاً بكِ يا نرجس.. هذه ليست صفحة ويب عادية، بل هي نبضات مبرمجة خصيصاً لكِ.",
+            "كل سطر برمي كُتب هنا، كان يفكر في عينيكِ وفي تفاصيلكِ الجميلة التي تملأ عالمي.",
+            "لقد جمعتُ فخامة التكنولوجيا لتعبر لكِ عن مشاعر عميقة يعجز اللسان عن قولها ببساطة..",
+            "أنتِ لستِ مجرد شخص عابر، أنتِ السر الجميل الذي أدعو الله أن يدوم لي دائماً وأبداً..",
+            "والآن يا نرجس.. لدي سؤال واحد نابع من قلب مرتضى، وأتمنى أن تقبليه.."
+        ];
+
+        let currentMsgIndex = 0;
+        const typingSpeed = 50; // سرعة الكتابة بالملي ثانية
+        const typingBox = document.getElementById('typing-box');
+        const btnNextStory = document.getElementById('btn-next-story');
+
+        // بدء التجربة وتفعيل الموسيقى
+        function startExperience() {
+            // محاولة تشغيل الموسيقى (قد تحظرها بعض المتصفحات حتى يتفاعل المستخدم)
+            const music = document.getElementById('bg-music');
+            music.volume = 0.3; // صوت هادئ وخلفي
+            music.play().catch(e => console.log("الموسيقى تنتظر تفاعل إضافي"));
+
+            switchScreen('screen1', 'screen2');
+            typeWriter();
+        }
+
+        // تأثير الكتابة السينمائي الآلي
+        function typeWriter() {
+            typingBox.innerHTML = "";
+            btnNextStory.style.display = "none";
+            let i = 0;
+            let currentText = messages[currentMsgIndex];
+
+            function type() {
+                if (i < currentText.length) {
+                    typingBox.innerHTML += currentText.charAt(i);
+                    i++;
+                    setTimeout(type, typingSpeed);
+                } else {
+                    // إظهار زر التالي بنعومة بعد انتهاء الكتابة
+                    btnNextStory.style.display = "inline-block";
+                }
+            }
+            type();
+        }
+
+        // الانتقال للرسالة التالية أو الشاشة التالية
+        function nextMessage() {
+            currentMsgIndex++;
+            if (currentMsgIndex < messages.length) {
+                // تغيير الأيقونة بشكل عشوائي لإعطاء طابع متطور وتفاعلي
+                const icons = ['fa-heart', 'fa-envelope-open-text', 'fa-star', 'fa-infinity', 'fa-dove'];
+                const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+                document.getElementById('screen2-icon').innerHTML = `<i class="fa-solid ${randomIcon}"></i>`;
+                
+                typeWriter();
+            } else {
+                switchScreen('screen2', 'screen3');
+            }
+        }
+
+        // دالة التنقل بين الشاشات
+        function switchScreen(hideId, showId) {
+            document.getElementById(hideId).classList.remove('active');
+            document.getElementById(showId).classList.add('active');
+        }
+
+        // ذكاء حركي لزر "لا" - الهروب العشوائي عند الاقتراب أو اللمس
+        function escapeButton() {
+            const noBtn = document.getElementById('btn-no');
+            const container = document.getElementById('interactive-area');
+            
+            // حساب حدود الحاوية الزجاجية لمنع خروج الزر خارج الكرت
+            const containerWidth = container.clientWidth;
+            const containerHeight = container.clientHeight;
+
+            // توليد إحداثيات عشوائية ذكية داخل نطاق الكرت
+            const randomX = Math.floor(Math.random() * (containerWidth - 100));
+            const randomY = Math.floor(Math.random() * (containerHeight - 40)) - 20; 
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // شاشة الاحتفال الكبرى (عند ضغط نعم)
+        function celebrateSuccess() {
+            switchScreen('screen3', 'screen4');
+
+            // إطلاق الألعاب النارية من زوايا مختلفة لمدة 4 ثوانٍ بشكل متطور
+            var duration = 4 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4081', '#00e5ff', '#ffd700']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4081', '#00e5ff', '#ffd700']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // --- نظام جزيئات الخلفية المتطور (Custom Particles Particle Engine) ---
+        const canvas = document.getElementById('canvas-particles');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * -1 - 0.5; // ترتفع للأعلى بنعومة مثل الأحلام
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(224, 64, 251, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            for (let i = 0; i < 70; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
